@@ -1,10 +1,12 @@
 
 ---
+---
 layout: page
 title: TRUST-Stereo
-permalink: /index.html
+permalink: /
 description: Real-time stereo matching
 nav: false
+---
 ---
 ---
 
