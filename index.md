@@ -16,8 +16,8 @@ nav: false
 ## Highlights
 
 | Inference per stereo pair | Synthetic training pairs | ETH3D Bad 1.0 |
-| :---: | :---: | :---: |
-| ~50 ms | 1.4 million | 2.13% |
+| :-----------------------: | :----------------------: | :-----------: |
+|          ~50 ms           |       1.4 million        |     2.13%     |
 
 ## Abstract
 
@@ -39,28 +39,28 @@ A two-stage distillation strategy transfers representations from a pretrained De
 
 ## Zero-shot generalization
 
-| Dataset | Metric | SceneFlow only | 1.4M synthetic pairs |
-| :--- | :--- | ---: | ---: |
-| KITTI 2012 | D1 (%) | 4.30 | 3.20 |
-| KITTI 2012 | EPE (px) | 0.93 | 0.77 |
-| KITTI 2015 | D1 (%) | 5.78 | 3.49 |
-| KITTI 2015 | EPE (px) | 1.16 | 0.91 |
-| ETH3D | Bad 1.0 (%) | 8.79 | 2.13 |
-| Middlebury-H | Bad 2.0 (%) | 10.14 | 6.79 |
+| Dataset      | Metric      | SceneFlow only | 1.4M synthetic pairs |
+| :----------- | :---------- | -------------: | -------------------: |
+| KITTI 2012   | D1 (%)      |           4.30 |                 3.20 |
+| KITTI 2012   | EPE (px)    |           0.93 |                 0.77 |
+| KITTI 2015   | D1 (%)      |           5.78 |                 3.49 |
+| KITTI 2015   | EPE (px)    |           1.16 |                 0.91 |
+| ETH3D        | Bad 1.0 (%) |           8.79 |                 2.13 |
+| Middlebury-H | Bad 2.0 (%) |          10.14 |                 6.79 |
 
 Results from Table 1 of the preprint; lower is better. No target-domain fine-tuning is used in these evaluations.
 
 ## Fine-tuned benchmark results
 
-| Dataset | Metric | Error (%) |
-| :--- | :--- | ---: |
-| KITTI 2012 | 3-noc | 1.15 |
-| KITTI 2012 | 3-all | 1.52 |
-| KITTI 2012 | 4-noc | 0.87 |
-| KITTI 2012 | 4-all | 1.12 |
-| KITTI 2015 | D1-bg | 1.42 |
-| KITTI 2015 | D1-fg | 2.74 |
-| KITTI 2015 | D1-all | 1.64 |
+| Dataset    | Metric | Error (%) |
+| :--------- | :----- | --------: |
+| KITTI 2012 | 3-noc  |      1.15 |
+| KITTI 2012 | 3-all  |      1.52 |
+| KITTI 2012 | 4-noc  |      0.87 |
+| KITTI 2012 | 4-all  |      1.12 |
+| KITTI 2015 | D1-bg  |      1.42 |
+| KITTI 2015 | D1-fg  |      2.74 |
+| KITTI 2015 | D1-all |      1.64 |
 
 Results from Table 2 of the preprint.
 
