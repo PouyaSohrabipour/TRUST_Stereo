@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRUST-Stereo | University of Arkansas</title>
+<meta name="description" content="TRUST-Stereo: Teacher-Assisted Robust Uncertainty-Guided Search and Transfer for Fast Stereo Matching.">
+<style>
+:root{color-scheme:light;--ink:#202834;--muted:#536273;--accent:#9d2235;--line:#e1e5eb;--soft:#f5f7fa}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;color:var(--ink);background:white}main{max-width:960px;margin:auto;padding:44px 24px 64px}.hero{text-align:center;padding:20px 0 30px;border-bottom:1px solid var(--line);margin-bottom:36px}.hero h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.055em;line-height:1.12;margin:0 0 18px;color:var(--accent)}.hero h2{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:650;line-height:1.35;margin:0 auto 24px;max-width:830px}.hero p{margin:8px 0}.hero p:nth-of-type(2),.hero p:nth-of-type(3){color:var(--muted)}a{color:var(--accent)}.pill{display:inline-block;color:white;background:var(--accent);border-radius:8px;text-decoration:none;padding:8px 20px;margin:12px 4px 0}.pill:hover{opacity:.85}h2{font-size:1.6rem;letter-spacing:-.02em;margin:38px 0 12px}h3{font-size:1.15rem;margin:24px 0 8px}p{margin:0 0 16px}.table-wrap{overflow-x:auto;margin:14px 0 20px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:12px 14px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-size:.88rem;text-align:left}tr:last-child td{border-bottom:0}pre{background:var(--soft);padding:20px;border:1px solid var(--line);border-radius:10px;overflow:auto;font-size:.83rem}footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:.9rem} @media(max-width:600px){main{padding:24px 16px 40px}th,td{padding:8px 10px;font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><h1>TRUST-Stereo</h1>
+<h2>Teacher-Assisted Robust Uncertainty-Guided Search and Transfer for Fast Stereo Matching</h2>
+<p><strong>Pouya Sohrabipour</strong>, Yihong Feng, Chaitanya Kumar Reddy Pallerla, Tuan Dang, Ngan Le, Dongyi Wang</p>
+<p>University of Arkansas</p>
+<p>arXiv Preprint · 2026</p>
+<p><a class="pill" href="https://arxiv.org/abs/2611.05689">Paper</a>   |   <a class="pill" href="https://arxiv.org/pdf/2611.05689">PDF</a></p>
+</div>
+<h2>Highlights</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">Inference per stereo pair</th>
+<th style="text-align:center">Synthetic training pairs</th>
+<th style="text-align:center">ETH3D Bad 1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">~50 ms</td>
+<td style="text-align:center">1.4 million</td>
+<td style="text-align:center">2.13%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Abstract</h2>
+<p>TRUST-Stereo is a fast coarse-to-fine stereo matching framework that addresses disparity propagation errors through uncertainty-guided residual search and teacher-assisted knowledge distillation. The framework adaptively relocates local cost-volume centers without expanding the search radius and transfers monocular foundation-model representations to a lightweight backbone. Experiments demonstrate strong zero-shot generalization across KITTI 2012, KITTI 2015, ETH3D and Middlebury-H.</p>
+<h2>Methodology</h2>
+<h3>Coarse-to-fine architecture</h3>
+<p>TRUST-Stereo combines global matching at 1/16 resolution with local matching at 1/8 and 1/4 resolution, ConvGRU-based iterative disparity refinement, and monocular guidance.</p>
+<h3>Uncertainty-Guided Residual Search Module (UGRSM)</h3>
+<p>UGRSM estimates propagated disparity reliability relative to the next-stage search radius. Predicted uncertainty modulates residual offsets to relocate local cost-volume centers without increasing the number of disparity candidates.</p>
+<h3>Senior–Junior Teacher Assistant (SJTA)</h3>
+<p>A two-stage distillation strategy transfers representations from a pretrained Depth Anything V2 ViT-L teacher to a lightweight ViT-S student. Cross-attention and self-attention construct a teacher-enriched intermediate representation, which subsequently supervises the student through feature-level distillation. Only the lightweight student is retained at inference.</p>
+<h2>Zero-shot generalization</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Dataset</th>
+<th style="text-align:left">Metric</th>
+<th style="text-align:right">SceneFlow only</th>
+<th style="text-align:right">1.4M synthetic pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">KITTI 2012</td>
+<td style="text-align:left">D1 (%)</td>
+<td style="text-align:right">4.30</td>
+<td style="text-align:right">3.20</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2012</td>
+<td style="text-align:left">EPE (px)</td>
+<td style="text-align:right">0.93</td>
+<td style="text-align:right">0.77</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2015</td>
+<td style="text-align:left">D1 (%)</td>
+<td style="text-align:right">5.78</td>
+<td style="text-align:right">3.49</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2015</td>
+<td style="text-align:left">EPE (px)</td>
+<td style="text-align:right">1.16</td>
+<td style="text-align:right">0.91</td>
+</tr>
+<tr>
+<td style="text-align:left">ETH3D</td>
+<td style="text-align:left">Bad 1.0 (%)</td>
+<td style="text-align:right">8.79</td>
+<td style="text-align:right">2.13</td>
+</tr>
+<tr>
+<td style="text-align:left">Middlebury-H</td>
+<td style="text-align:left">Bad 2.0 (%)</td>
+<td style="text-align:right">10.14</td>
+<td style="text-align:right">6.79</td>
+</tr>
+</tbody>
+</table></div>
+<p>Results from Table 1 of the preprint; lower is better. No target-domain fine-tuning is used in these evaluations.</p>
+<h2>Fine-tuned benchmark results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Dataset</th>
+<th style="text-align:left">Metric</th>
+<th style="text-align:right">Error (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">KITTI 2012</td>
+<td style="text-align:left">3-noc</td>
+<td style="text-align:right">1.15</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2012</td>
+<td style="text-align:left">3-all</td>
+<td style="text-align:right">1.52</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2012</td>
+<td style="text-align:left">4-noc</td>
+<td style="text-align:right">0.87</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2012</td>
+<td style="text-align:left">4-all</td>
+<td style="text-align:right">1.12</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2015</td>
+<td style="text-align:left">D1-bg</td>
+<td style="text-align:right">1.42</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2015</td>
+<td style="text-align:left">D1-fg</td>
+<td style="text-align:right">2.74</td>
+</tr>
+<tr>
+<td style="text-align:left">KITTI 2015</td>
+<td style="text-align:left">D1-all</td>
+<td style="text-align:right">1.64</td>
+</tr>
+</tbody>
+</table></div>
+<p>Results from Table 2 of the preprint.</p>
+<h2>Citation</h2>
+<pre><code class="language-bibtex">@article{sohrabipour2026truststereo,
+  title={{TRUST-Stereo}: Teacher-Assisted Robust Uncertainty-Guided Search and Transfer for Fast Stereo Matching},
+  author={Sohrabipour, Pouya and Feng, Yihong and Pallerla, Chaitanya Kumar Reddy and Dang, Tuan and Le, Ngan and Wang, Dongyi},
+  journal={arXiv preprint arXiv:2611.05689},
+  year={2026}
+}
+</code></pre>
+
+</main>
+<footer>TRUST-Stereo · University of Arkansas · 2026 · <a href="https://arxiv.org/abs/2611.05689">arXiv preprint</a></footer>
+</body>
+</html>
