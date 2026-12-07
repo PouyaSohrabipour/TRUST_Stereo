@@ -2,9 +2,10 @@
 ---
 layout: page
 title: TRUST-Stereo
-permalink: /
-description:
+permalink: /index.html
+description: Real-time stereo matching
 nav: false
+---
 ---
 
 <div style="text-align: center; margin-top: 30px;">
